@@ -10,11 +10,14 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test launcher/src/catalog.test.ts launcher/node/client.test.mjs",
-    "client": "node --use-env-proxy launcher/node/cli.mjs"
+    "test": "node --test launcher/src/catalog.test.ts launcher/node/client.test.mjs social/server.test.mjs",
+    "client": "node --use-env-proxy launcher/node/cli.mjs",
+    "social": "node social/server.mjs"
   },
   "dependencies": {
     "@xmcl/core": "2.15.1",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
     "lucide-react": "1.86.0",
     "prismarine-auth": "3.1.1",
     "proper-lockfile": "4.1.2",

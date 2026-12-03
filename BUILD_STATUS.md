@@ -11,3 +11,9 @@
 - Lokalny launcher Node obsługuje logowanie przez Device Code, sesję zapisaną między uruchomieniami, wylogowanie i przekazanie tożsamości do generatora argumentów Javy.
 - 7 testów przeszło, w tym ponowne użycie sesji przez bibliotekę z testową odpowiedzią profilu i wygenerowanie argumentów z tokenem oraz danymi profilu. Java 21 odczytała wygenerowany plik argumentów w osobnym teście.
 - Cloud zwrócił 403 dla `login.live.com` i `api.minecraftservices.com`. Pełne logowanie z kontem Microsoft i uruchomienie zainstalowanego Minecrafta nie zostały zweryfikowane.
+
+## Znajomi i zaproszenia
+
+- Dodano zakładkę Znajomi i serwer Node z SQLite. Funkcje obejmują kody znajomych, akceptowanie i odrzucanie próśb, blokowanie oraz zaproszenia z adresem działającego serwera Minecraft.
+- Test integracyjny HTTP sprawdza uprawnienia, wygaśnięcie zaproszenia i blokowanie. Test w dwóch niezależnych sesjach Chromium potwierdził prośbę, akceptację, odbiór zaproszenia po przeładowaniu i blokadę.
+- Cloud blokuje połączenie z istniejącym backendem AmyClienta. Nowy serwer ma instrukcję wdrożenia. Publiczny hosting i połączenie z działającym serwerem Minecraft nie zostały zweryfikowane. Automatyczne udostępnianie świata LAN z poziomu gry pozostaje do dodania.

@@ -1,16 +1,18 @@
-import { ArrowRight, Box, CircleAlert, Gem, House, Image, Layers3, RefreshCw, Search, Upload } from 'lucide-react';
+import { ArrowRight, Box, CircleAlert, Gem, House, Image, Layers3, RefreshCw, Search, Upload, Users } from 'lucide-react';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { manifestUrl, readReleases, type Release } from './catalog';
+import { Social } from './Social';
 import './style.css';
 
-type View = 'home' | 'versions' | 'branding';
+type View = 'home' | 'versions' | 'branding' | 'social';
 type CatalogStatus = 'loading' | 'ready' | 'error';
 
 const dateFormat = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'medium', timeZone: 'UTC' });
 const navigation = [
   { id: 'home', label: 'Start', Icon: House },
   { id: 'versions', label: 'Wersje gry', Icon: Layers3 },
+  { id: 'social', label: 'Znajomi', Icon: Users },
   { id: 'branding', label: 'Marka', Icon: Image },
 ] as const;
 
@@ -202,6 +204,8 @@ function App() {
             </li>
           ))}</ul>}
         </>}
+
+        {view === 'social' && <Social />}
 
         {view === 'branding' && <>
           <h1>Logo AmyClient</h1>

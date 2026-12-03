@@ -37,3 +37,15 @@ Przy logowaniu otwórz [microsoft.com/link](https://www.microsoft.com/link) i wp
 Sesja jest zapisywana w podkatalogu `microsoft-session` katalogu konfiguracyjnego AmyClienta. To `${XDG_CONFIG_HOME:-~/.config}/amyclient` w Linuksie, `%APPDATA%\AmyClient` w Windows i `~/Library/Application Support/AmyClient` w macOS. Na systemach POSIX dostęp do katalogu sesji i plików jest ograniczony do bieżącego użytkownika. Webowy interfejs nie otrzymuje tokenów.
 
 Opcjonalnie ustaw `AMYCLIENT_MINECRAFT_DIR` na katalog zasobów oficjalnej instalacji lub `AMYCLIENT_JAVA` na ścieżkę do odpowiedniej Javy. Światy i ustawienia AmyClienta znajdują się osobno w `game/<wersja>` wewnątrz katalogu konfiguracji.
+
+## Znajomi i zaproszenia przez internet
+
+Wszyscy gracze muszą wejść na **ten sam adres HTTPS launchera**. W zakładce **Znajomi** utwórz profil, przekaż znajomemu swój kod i zaakceptuj jego prośbę. Profil znajomych jest powiązany z przeglądarką na tym adresie. Usunięcie danych witryny odłącza przeglądarkę od profilu. Konto używane do uruchamiania Minecrafta jest niezależne.
+
+Przy zaakceptowanym znajomym kliknij **Zaproś do świata** i wpisz nazwę oraz domenę serwera Minecraft Java z opcjonalnym portem. Zaproszenie jest widoczne przez 30 minut. Odbiorca kopiuje adres i wpisuje go w Minecraft w **Tryb wieloosobowy → Połącz bezpośrednio**. Świat musi już działać na dostępnym przez internet serwerze Minecraft. Użyj serwera z włączoną weryfikacją kont i listą dozwolonych graczy, jeśli świat ma być prywatny. Zaproszenie w launcherze samo nie przyznaje uprawnień na serwerze.
+
+### Wspólny hosting
+
+Zbuduj aplikację za pomocą `npm ci && npm run build` i uruchom `npm run social` jako pojedynczy proces Node na hostingu z trwałym dyskiem i HTTPS. Proces obsługuje zarówno launcher, jak i API. Ustaw `AMY_SOCIAL_DATA` na ścieżkę SQLite na tym dysku. Domyślnie jest to `data/social.sqlite`. Port można ustawić przez `PORT` (domyślnie 3000). Jeśli proces stoi za kontrolowanym reverse proxy, ogranicz dostęp do portu wewnętrznego do tego proxy i ustaw `AMY_SOCIAL_PROXY_HOPS` na dokładną liczbę zaufanych pośredników. Uruchamiaj komendy z katalogu repozytorium.
+
+Do testów na własnym komputerze użyj `AMY_SOCIAL_LOCAL=1 npm run social` po zbudowaniu aplikacji. W trybie developerskim `npm run dev` przekazuje żądania API do lokalnego procesu społecznościowego na porcie 3000.

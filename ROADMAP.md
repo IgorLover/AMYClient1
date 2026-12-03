@@ -7,3 +7,5 @@
 5. Zweryfikować AmyBoost pomiarami, dodać podpisane aktualizacje, kompilacje instalatorów i testy platformowe.
 
 Dotychczasowa gałąź `main` pozostaje punktem odniesienia. W udostępnionym repozytorium jej historia zawiera tylko README.
+
+Zakładka Znajomi korzysta ze wspólnego API w repozytorium. Dalsza praca obejmuje wdrożenie na publicznym hostingu, powiązanie profilu z kontem AmyClient i integrację w grze z przekaźnikiem światów prywatnych.
