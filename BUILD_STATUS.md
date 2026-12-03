@@ -5,3 +5,9 @@
 - Chromium zweryfikował interfejs kompilacji produkcyjnej przy szerokości 390 px. Sprawdzono błąd pobierania, import manifestu, filtrowanie, odświeżenie z testową odpowiedzią oraz zachowanie wyboru wersji i logo po przeładowaniu.
 - Proxy Cloud zwróciło 403 przy połączeniach z `piston-meta.mojang.com` i `amyclient.vercel.app`. Pobieranie na żywo i integracja backendu pozostają niezweryfikowane.
 - Brak wyników uruchamiania gry, pomiarów jej wydajności i kompilacji instalatorów. Migracja kont wymaga dostępu do kontraktu backendu i danych testowych. Oryginalne logo pozostaje do dodania jako plik.
+
+## Logowanie Microsoft i uruchamianie
+
+- Lokalny launcher Node obsługuje logowanie przez Device Code, sesję zapisaną między uruchomieniami, wylogowanie i przekazanie tożsamości do generatora argumentów Javy.
+- 7 testów przeszło, w tym ponowne użycie sesji przez bibliotekę z testową odpowiedzią profilu i wygenerowanie argumentów z tokenem oraz danymi profilu. Java 21 odczytała wygenerowany plik argumentów w osobnym teście.
+- Cloud zwrócił 403 dla `login.live.com` i `api.minecraftservices.com`. Pełne logowanie z kontem Microsoft i uruchomienie zainstalowanego Minecrafta nie zostały zweryfikowane.
